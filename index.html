@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NETCORE // Consola Intranet &amp; Red VLSM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- BARRA LATERAL IZQUIERDA -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-mark">NC_01</div>
+        <div>
+          <h1>NETCORE</h1>
+          <span>SOLUTIONS S.A.C.</span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-label">MÓDULOS INTERNOS</p>
+        <nav class="side-nav">
+          <a href="#resumen" class="active">01. Panel General</a>
+          <a href="#servicios">02. Servicios Red</a>
+          <a href="#vlsm">03. Mapa VLSM /24</a>
+          <a href="#mesa-ayuda">04. Mesa de Ayuda</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-node">
+        <div class="node-header">
+          <span class="pulse-dot"></span>
+          <span>HOST ACTIVO</span>
+        </div>
+        <p class="mono-big">192.168.10.196</p>
+        <p class="node-sub">Ubuntu 24.04 LTS • VLAN 50</p>
+        <div class="node-tags">
+          <span>APACHE2</span>
+          <span>DHCP</span>
+          <span>DNS</span>
+          <span>SSH</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span>INTRANET.NETCORE.LOCAL</span>
+          <span class="sep">/</span>
+          <strong>INFRAESTRUCTURA &amp; DIRECCIONAMIENTO</strong>
+        </div>
+        <div class="top-badges">
+          <span class="badge-outline">30 ESTACIONES + WLAN</span>
+          <span class="badge-solid">RED SEGURA: 802.1Q</span>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <!-- BENTO ROW 1: HERO + FICHA DE NODO -->
+        <section id="resumen" class="bento-hero">
+          <div class="hero-main">
+            <span class="kicker">PORTAL OPERATIVO LOCAL • PIAD-224</span>
+            <h2>Arquitectura de Red Segmentada y Servicios Centralizados</h2>
+            <p>
+              Entorno interno alojado en servidor físico <strong>Ubuntu Linux</strong> para la administración
+              de subredes VLSM, asignación automática DHCP, resolución DNS local y soporte técnico de áreas.
+            </p>
+            <div class="topo-strip">
+              <div class="topo-node"><strong>ISP</strong><span>200.10.10.1</span></div>
+              <span class="topo-arrow">──►</span>
+              <div class="topo-node"><strong>R-NETCORE</strong><span>Router-on-a-Stick</span></div>
+              <span class="topo-arrow">──►</span>
+              <div class="topo-node"><strong>SW1 / SW2</strong><span>Trunk 802.1Q</span></div>
+              <span class="topo-arrow">──►</span>
+              <div class="topo-node highlight"><strong>SRV-UBUNTU</strong><span>192.168.10.196</span></div>
+            </div>
+          </div>
+
+          <div class="hero-specs">
+            <div class="specs-title">
+              <span>PARÁMETROS CORE</span>
+              <span class="status-ok">ONLINE</span>
+            </div>
+            <dl class="spec-list">
+              <div>
+                <dt>Red Base</dt>
+                <dd class="mono">192.168.10.0/24</dd>
+              </div>
+              <div>
+                <dt>Gateway VLAN 50</dt>
+                <dd class="mono">192.168.10.193</dd>
+              </div>
+              <div>
+                <dt>Switches Gestión</dt>
+                <dd class="mono">.194 (SW1) / .195 (SW2)</dd>
+              </div>
+              <div>
+                <dt>Seguridad WLAN</dt>
+                <dd class="mono">WPA2/WPA3-AES</dd>
+              </div>
+              <div>
+                <dt>Firewall Perimetral</dt>
+                <dd class="mono">UFW + ACL Activas</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- BENTO ROW 2: SERVICIOS CLIENTE-SERVIDOR -->
+        <section id="servicios" class="section-block">
+          <div class="section-head">
+            <h3>Servicios del Modelo Cliente – Servidor</h3>
+            <span>Desplegados sobre SRV-UBUNTU (192.168.10.196)</span>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-box">
+              <div class="service-top">
+                <span class="num">01</span>
+                <span class="port-pill">TCP 80 / 443</span>
+              </div>
+              <h4>Servidor Web Apache</h4>
+              <p>Alojamiento de esta intranet estática, guías internas y directorio de red accesible desde cualquier VLAN.</p>
+            </article>
+
+            <article class="service-box">
+              <div class="service-top">
+                <span class="num">02</span>
+                <span class="port-pill">UDP 67 / 68</span>
+              </div>
+              <h4>DHCP + Relay Agent</h4>
+              <p>Entrega dinámica de IP, máscara y gateway en 5 ámbitos aislados mediante <code>ip helper-address</code>.</p>
+            </article>
+
+            <article class="service-box">
+              <div class="service-top">
+                <span class="num">03</span>
+                <span class="port-pill">TCP / UDP 53</span>
+              </div>
+              <h4>Resolución DNS Local</h4>
+              <p>Traducción interna de nombres corporativos hacia direcciones IP privadas sin depender de salida externa.</p>
+            </article>
+
+            <article class="service-box">
+              <div class="service-top">
+                <span class="num">04</span>
+                <span class="port-pill">TCP 22 (SSH/SFTP)</span>
+              </div>
+              <h4>Gestión Remota y SFTP</h4>
+              <p>Administración cifrada de switches y servidor, más transferencia segura de respaldos e instaladores.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- BENTO ROW 3: MAPA PROPORCIONAL + TABLA VLSM -->
+        <section id="vlsm" class="section-block">
+          <div class="section-head">
+            <h3>Distribución de Espacio IPv4 (VLSM – 192.168.10.0/24)</h3>
+            <span>198 IPs útiles asignadas • 48 direcciones reservadas para crecimiento</span>
+          </div>
+
+          <!-- BARRA PROPORCIONAL DE SUBREDES -->
+          <div class="vlsm-bar-card">
+            <div class="vlsm-bar">
+              <div class="seg s10" style="width: 25%;" title="VLAN 10: /26 (64 IPs)">VLAN 10 (/26)</div>
+              <div class="seg s20" style="width: 25%;" title="VLAN 20: /26 (64 IPs)">VLAN 20 (/26)</div>
+              <div class="seg s30" style="width: 12.5%;" title="VLAN 30: /27 (32 IPs)">V30 (/27)</div>
+              <div class="seg s40" style="width: 12.5%;" title="VLAN 40: /27 (32 IPs)">V40 (/27)</div>
+              <div class="seg s50" style="width: 6.25%;" title="VLAN 50: /28 (16 IPs)">V50</div>
+              <div class="seg sfree" style="width: 18.75%;" title="Bloque Libre: .208 - .255">Libre (.208–.255)</div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>VLAN</th>
+                  <th>Área Operativa</th>
+                  <th>Subred / Prefijo</th>
+                  <th>Máscara</th>
+                  <th>Gateway</th>
+                  <th>Rango DHCP / Estáticas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="vlan-tag v10">VLAN 10</span></td>
+                  <td>Administración (10 PCs)</td>
+                  <td class="mono">192.168.10.0/26</td>
+                  <td class="mono">255.255.255.192</td>
+                  <td class="mono">192.168.10.1</td>
+                  <td class="mono">DHCP: .10 – .62</td>
+                </tr>
+                <tr>
+                  <td><span class="vlan-tag v20">VLAN 20</span></td>
+                  <td>Desarrollo (12 PCs)</td>
+                  <td class="mono">192.168.10.64/26</td>
+                  <td class="mono">255.255.255.192</td>
+                  <td class="mono">192.168.10.65</td>
+                  <td class="mono">DHCP: .70 – .126</td>
+                </tr>
+                <tr>
+                  <td><span class="vlan-tag v30">VLAN 30</span></td>
+                  <td>Soporte Técnico (5 PCs)</td>
+                  <td class="mono">192.168.10.128/27</td>
+                  <td class="mono">255.255.255.224</td>
+                  <td class="mono">192.168.10.129</td>
+                  <td class="mono">DHCP: .135 – .158</td>
+                </tr>
+                <tr>
+                  <td><span class="vlan-tag v40">VLAN 40</span></td>
+                  <td>WLAN Corp. / Invitados</td>
+                  <td class="mono">192.168.10.160/27</td>
+                  <td class="mono">255.255.255.224</td>
+                  <td class="mono">192.168.10.161</td>
+                  <td class="mono">DHCP: .165 – .190</td>
+                </tr>
+                <tr>
+                  <td><span class="vlan-tag v50">VLAN 50</span></td>
+                  <td>Gerencia y Servidores</td>
+                  <td class="mono">192.168.10.192/28</td>
+                  <td class="mono">255.255.255.240</td>
+                  <td class="mono">192.168.10.193</td>
+                  <td class="mono">Fijas: .194–.196 | DHCP: .200–.206</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer id="mesa-ayuda" class="bottom-bar">
+        <span><strong>SOPORTE TI NETCORE:</strong> Anexo 105 • soporte@netcore.local</span>
+        <span>DOCUMENTACIÓN TÉCNICA DE RED • SENATI</span>
+      </footer>
+    </div>
+  </div>
+
+</body>
+</html>
